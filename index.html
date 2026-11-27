@@ -1,1 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6b0">
+  <meta name="description" content="Slowmo is crawling toward the hill. No rush.">
+  <meta property="og:title" content="Slow Gang — still on the way">
+  <meta property="og:description" content="One small step at a time.">
+  <title>Slow Gang — still on the way</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%8C%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171713;
+      --paper: #fff6b0;
+      --sky: #d7ebff;
+      --grass: #a6d69a;
+      --grass-deep: #81b96f;
+      --shell: #f29b4b;
+      --card: #fffdf3;
+      --muted: #626351;
+      --line: rgba(23, 23, 19, .12);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
 
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html { min-width: 320px; background: var(--paper); }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(16px, 3vw, 34px);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(255,255,255,.44), transparent 48%),
+        var(--paper);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: min(100%, 980px);
+      margin-inline: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 42px;
+    }
+
+    .wordmark {
+      margin: 0;
+      font-size: clamp(18px, 2.5vw, 23px);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -.055em;
+    }
+
+    .wordmark span { color: #cf7540; }
+
+    .status {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,253,243,.75);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--grass-deep);
+      box-shadow: 0 0 0 3px rgba(129,185,111,.18);
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: clamp(20px, 3.5vh, 34px);
+      padding-block: clamp(28px, 5vh, 52px);
+    }
+
+    .hero {
+      width: 100%;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: clamp(11px, 1.4vw, 13px);
+      font-weight: 900;
+      letter-spacing: .18em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: clamp(48px, 10vw, 112px);
+      line-height: .88;
+      letter-spacing: -.075em;
+      font-weight: 900;
+      text-wrap: balance;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: .12em;
+      color: #4d7950;
+    }
+
+    .subhead {
+      max-width: 36rem;
+      margin: 18px auto 0;
+      color: #414135;
+      font-size: clamp(15px, 2.1vw, 19px);
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+
+    .scene-card {
+      width: 100%;
+      padding: clamp(7px, 1.4vw, 13px);
+      overflow: hidden;
+      border: 1px solid rgba(23,23,19,.1);
+      border-radius: clamp(18px, 3vw, 30px);
+      background: linear-gradient(180deg, #e4f1ff 0%, #d8edff 63%, #d6ebcd 63%, #d6ebcd 100%);
+      box-shadow: 0 18px 48px rgba(60, 65, 35, .1);
+    }
+
+    .scene {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .timer-card {
+      width: min(100%, 820px);
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+      align-items: center;
+      gap: clamp(18px, 3vw, 30px);
+      padding: clamp(18px, 3vw, 27px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: 0 12px 34px rgba(60, 65, 35, .07);
+    }
+
+    .timer-copy { min-width: 0; }
+
+    .timer-label {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .timer-status {
+      margin: 0;
+      font-size: clamp(19px, 2.5vw, 25px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .timer-note {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(7px, 1.2vw, 12px);
+      min-width: 0;
+    }
+
+    .time-unit {
+      min-width: 0;
+      padding: clamp(10px, 1.7vw, 16px) 6px;
+      border-radius: 16px;
+      background: #f4f1df;
+      text-align: center;
+    }
+
+    .time-value {
+      display: block;
+      font-size: clamp(25px, 4.4vw, 42px);
+      font-variant-numeric: tabular-nums;
+      font-weight: 900;
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+
+    .time-name {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: clamp(9px, 1.2vw, 11px);
+      font-weight: 800;
+      letter-spacing: .08em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    footer {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      padding-top: 4px;
+      color: #686852;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 16px; }
+
+      main {
+        gap: 22px;
+        padding-block: 35px;
+      }
+
+      .timer-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .timer-copy { text-align: center; }
+
+      .timer-status { font-size: clamp(20px, 5.8vw, 25px); }
+
+      .timer-grid { gap: 8px; }
+
+      .time-unit { border-radius: 13px; }
+
+      .time-value { font-size: clamp(26px, 8vw, 38px); }
+    }
+
+    @media (max-width: 380px) {
+      .status {
+        padding: 7px 9px;
+        font-size: 9px;
+      }
+
+      .timer-card { padding: 15px 12px; }
+
+      .time-unit { padding-inline: 3px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <p class="wordmark">slow gang<span>.</span></p>
+    <div class="status">still on the way</div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <p class="eyebrow">One small step at a time</p>
+      <h1 id="headline">Not there yet.<span>Still going.</span></h1>
+      <p class="subhead">Slowmo is crawling toward the hill. No rush.</p>
+    </section>
+
+    <section class="scene-card" aria-label="Slowmo crawling toward a distant hill">
+      <svg class="scene" viewBox="0 0 1000 400" role="img" aria-labelledby="scene-title scene-description">
+        <title id="scene-title">Slowmo and the hill</title>
+        <desc id="scene-description">A small orange-shelled snail moves slowly toward a green hill, stopping before it.</desc>
+        <path d="M0 332 C170 322 310 339 470 330 C560 325 605 329 650 332" fill="none" stroke="#171713" stroke-width="5" stroke-linecap="round"/>
+        <path d="M650 332 C714 292 749 131 830 102 C904 75 940 251 1000 332 Z" fill="#a6d69a" stroke="#171713" stroke-width="5" stroke-linejoin="round"/>
+        <ellipse cx="825" cy="190" rx="74" ry="15" fill="#fff" opacity=".72"/>
+        <ellipse cx="869" cy="215" rx="58" ry="12" fill="#fff" opacity=".62"/>
+        <text x="847" y="132" font-size="58" font-weight="900" text-anchor="middle" fill="#171713">?</text>
+
+        <g id="snail" transform="translate(100,278) scale(.9)" stroke="#171713" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M-72 34 Q-74 54 -50 54 L70 54 Q92 52 90 30 Q88 8 84 -14 L66 -14 Q68 12 54 26 L-54 26 Q-72 26 -72 34 Z" fill="#8dc26f"/>
+          <line x1="70" y1="-12" x2="62" y2="-42"/>
+          <line x1="82" y1="-12" x2="92" y2="-40"/>
+          <circle cx="62" cy="-50" r="12" fill="#fff" stroke-width="4"/>
+          <circle cx="92" cy="-48" r="12" fill="#fff" stroke-width="4"/>
+          <circle cx="65" cy="-47" r="4" fill="#171713" stroke="none"/>
+          <circle cx="89" cy="-45" r="4" fill="#171713" stroke="none"/>
+          <path d="M66 4 Q76 12 86 2" fill="none" stroke-width="4"/>
+          <circle cx="-14" cy="0" r="42" fill="#f29b4b"/>
+          <path d="M-14 2 q6 0 6 6 q0 10 -12 10 q-16 0 -16 -16 q0 -22 22 -22 q28 0 28 28" fill="none" stroke-width="4"/>
+        </g>
+      </svg>
+    </section>
+
+    <section class="timer-card" aria-label="Launch timer">
+      <div class="timer-copy">
+        <p class="timer-label">The clock</p>
+        <p class="timer-status" id="timer-status">Launch time to be announced</p>
+        <p class="timer-note" id="timer-note">Timer set for a New York evening. Exact time coming soon.</p>
+      </div>
+      <div class="timer-grid" id="timer" role="timer" aria-live="off">
+        <div class="time-unit"><span class="time-value" id="days">--</span><span class="time-name">Days</span></div>
+        <div class="time-unit"><span class="time-value" id="hours">--</span><span class="time-name">Hours</span></div>
+        <div class="time-unit"><span class="time-value" id="minutes">--</span><span class="time-name">Minutes</span></div>
+        <div class="time-unit"><span class="time-value" id="seconds">--</span><span class="time-name">Seconds</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>slow gang · still here</footer>
+
+  <script>
+    // Set the exact launch moment here when it is chosen.
+    // Use a UTC instant so every visitor sees the same clock.
+    // The intended local time zone is America/New_York (Eastern Time).
+    const LAUNCH_AT_UTC = null;
+
+    const statusEl = document.getElementById("timer-status");
+    const noteEl = document.getElementById("timer-note");
+    const dayEl = document.getElementById("days");
+    const hourEl = document.getElementById("hours");
+    const minuteEl = document.getElementById("minutes");
+    const secondEl = document.getElementById("seconds");
+    const snail = document.getElementById("snail");
+    const two = value => String(value).padStart(2, "0");
+
+    function updateTimer() {
+      if (!LAUNCH_AT_UTC) return;
+
+      const launchAt = Date.parse(LAUNCH_AT_UTC);
+      if (!Number.isFinite(launchAt)) return;
+
+      const now = Date.now();
+      const waiting = now < launchAt;
+      const remaining = Math.abs(launchAt - now);
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor(remaining % 86400000 / 3600000);
+      const minutes = Math.floor(remaining % 3600000 / 60000);
+      const seconds = Math.floor(remaining % 60000 / 1000);
+
+      statusEl.textContent = waiting ? "Launch begins in" : "Slowmo has been crawling for";
+      noteEl.textContent = waiting ? "Counting down to launch · New York (ET)" : "The hill is still ahead · New York (ET)";
+      dayEl.textContent = two(days);
+      hourEl.textContent = two(hours);
+      minuteEl.textContent = two(minutes);
+      secondEl.textContent = two(seconds);
+    }
+
+    if (LAUNCH_AT_UTC) {
+      updateTimer();
+      window.setInterval(updateTimer, 1000);
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const startX = 100;
+    const travelDistance = 445;
+    const creepTime = 120000;
+
+    if (!reducedMotion) {
+      const animationStarted = performance.now();
+
+      function crawl(now) {
+        const elapsed = now - animationStarted;
+        const progress = 1 - Math.exp(-elapsed / creepTime);
+        const x = startX + travelDistance * progress;
+        snail.setAttribute("transform", "translate(" + x.toFixed(3) + ",278) scale(.9)");
+        window.requestAnimationFrame(crawl);
+      }
+
+      window.requestAnimationFrame(crawl);
+    }
+  </script>
+</body>
+</html>
